@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using TMPro;
 
 public class scoreManager : MonoBehaviour
@@ -62,13 +63,13 @@ public class scoreManager : MonoBehaviour
         if (player1Score >= 5)
         {
             WinText.text = "Player 1 Wins!";
-            gameEnded = true;
             ball.SetActive(false);
+            SceneManager.LoadScene("Level 2");
         }
         else if (player2Score >= 5)
         {
             WinText.text = "Player 2 Wins!";
-            gameEnded = true;
+            SceneManager.LoadScene("Level 2");
             ball.SetActive(false);
         }
     }

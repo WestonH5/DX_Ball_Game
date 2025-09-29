@@ -64,7 +64,7 @@ public class ball : MonoBehaviour
         }
     }
 
-    void PlayPaddleHitSound()
+    void PlayPaddleHitSound() // Plays sound effect when ball hits a paddle
     {
         if (audioSource != null && paddleHitSound != null)
         {
