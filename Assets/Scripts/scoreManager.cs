@@ -62,15 +62,35 @@ public class scoreManager : MonoBehaviour
     {
         if (player1Score >= 5)
         {
+            gameEnded = true;
             WinText.text = "Player 1 Wins!";
-            ball.SetActive(false);
-            SceneManager.LoadScene("Level 2");
+            if (ball != null)
+            {
+                ball.SetActive(false);
+            }
+
+            // If we're already on Level 2, end the game here. Otherwise advance to Level 2.
+            var activeSceneName = SceneManager.GetActiveScene().name;
+            if (activeSceneName != "Level 2")
+            {
+                SceneManager.LoadScene("Level 2");
+            }
         }
         else if (player2Score >= 5)
         {
+            gameEnded = true;
             WinText.text = "Player 2 Wins!";
-            SceneManager.LoadScene("Level 2");
-            ball.SetActive(false);
+            if (ball != null)
+            {
+                ball.SetActive(false);
+            }
+
+            // If we're already on Level 2, end the game here. Otherwise advance to Level 2.
+            var activeSceneName = SceneManager.GetActiveScene().name;
+            if (activeSceneName != "Level 2")
+            {
+                SceneManager.LoadScene("Level 2");
+            }
         }
     }
 
